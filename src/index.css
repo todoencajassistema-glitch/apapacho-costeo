@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  font-family: 'Work Sans', sans-serif;
+}
+
+.font-display {
+  font-family: 'Fraunces', serif;
+}
+
+/* Tarjeta tipo "recibo de caja" con borde perforado, el elemento
+   distintivo de la calculadora: conecta con el mundo de etiquetas
+   y empaques del negocio. */
+.recibo {
+  background: #fffdf9;
+  border: 1px solid #E6D3B4;
+  position: relative;
+}
+
+.recibo::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 16px;
+  right: 16px;
+  height: 12px;
+  background-image: radial-gradient(circle at 6px 6px, transparent 5px, #fffdf9 5.5px);
+  background-size: 12px 12px;
+  background-position: left top;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respeta preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
